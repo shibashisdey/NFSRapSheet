@@ -13,6 +13,7 @@ export default function App() {
   const [highlightedIndex, setHighlightedIndex] = useState(-1);
   const [allNamesLoaded, setAllNamesLoaded] = useState(false);
   const [activeMenu, setActiveMenu] = useState('summary');
+  const [pendingMenuSelection, setPendingMenuSelection] = useState(null);
   const [animationClass, setAnimationClass] = useState('animate-fadeIn');
 
   const loadingChars = ['-/', '|', '\-', '|'];
@@ -171,6 +172,9 @@ export default function App() {
         setSelectedIndex(-1);
         setScreen('searching');
         setAnimationClass('animate-fadeIn');
+      } else if (screen === 'rapsheetDetail') {
+        setScreen('rapsheet'); // Go back to the main rapsheet menu
+        setAnimationClass('animate-fadeIn');
       }
     }
   };
@@ -246,23 +250,23 @@ export default function App() {
   }, [screen]);
 
   const DottedLine = () => (
-    <div className="border-t-2 border-dotted border-green-500"></div>
+    <div className="border-t-2 border-dotted border-custom-green-yellow-400"></div>
   );
 
   if (screen === 'connecting') {
     return (
       <div className={`min-h-screen bg-black flex flex-col justify-between p-8 font-mono ${animationClass}`} onAnimationEnd={handleAnimationEnd}>
         <div className="mb-2">
-          <div className="text-green-500 text-2xl mb-4">
+          <div className="text-custom-green-yellow-400 text-2xl mb-4">
             CONNECTING TO ROCKPORT POLICE DEPARTMENT... {loadingChars[loadingChar]}
           </div>
         </div>
         <DottedLine />
         <div className="flex gap-4 mt-2">
-          <button className="border-2 border-green-500 bg-green-900/30 text-green-500 px-6 py-2 text-lg hover:bg-green-800/50 transition-colors">
+          <button className="border-2 border-custom-green-yellow-400 bg-custom-green-yellow-900/30 text-custom-green-yellow-400 px-6 py-2 text-lg hover:bg-custom-green-yellow-800/50 transition-colors">
             <span className="mr-2">▶</span> Skip
           </button>
-          <button className="border-2 border-green-500 bg-green-900/30 text-green-500 px-6 py-2 text-lg hover:bg-green-800/50 transition-colors">
+          <button className="border-2 border-custom-green-yellow-400 bg-custom-green-yellow-900/30 text-custom-green-yellow-400 px-6 py-2 text-lg hover:bg-custom-green-yellow-800/50 transition-colors">
             <span className="mr-2">Esc</span> Back
           </button>
         </div>
@@ -275,25 +279,25 @@ export default function App() {
       <div className={`min-h-screen bg-black flex flex-col justify-between p-8 font-mono ${animationClass}`} onAnimationEnd={handleAnimationEnd}>
         <div className="flex flex-col items-center justify-center flex-1 mb-2">
           <div className="mb-8 text-center">
-            <div className="text-green-500 text-4xl mb-4 flex justify-center">
+            <div className="text-custom-green-yellow-400 text-4xl mb-4 flex justify-center">
               <div className="w-48 h-48 flex items-center justify-center">
                 <ShieldLogo />
               </div>
             </div>
-            <div className="text-green-500 text-3xl tracking-widest">ROCKPORT POLICE DEPARTMENT</div>
+            <div className="text-custom-green-yellow-400 text-3xl tracking-widest">ROCKPORT POLICE DEPARTMENT</div>
           </div>
           
-          <div className="border-4 border-green-500 bg-black p-8 w-full max-w-2xl">
-            <div className="text-green-500 text-2xl mb-2">
+          <div className="border-4 border-custom-green-yellow-400 bg-black p-8 w-full max-w-2xl">
+            <div className="text-custom-green-yellow-400 text-2xl mb-2">
               SIGN IN: <span className="ml-4">{username}</span>
             </div>
-            <div className="text-green-500 text-2xl">
+            <div className="text-custom-green-yellow-400 text-2xl">
               PASSWORD: <span className="ml-4">{password}</span>
             </div>
           </div>
           
           {username === 'CROSS' && password === 'XXXXXXX' && (
-            <div className="text-green-500 text-2xl mt-8">
+            <div className="text-custom-green-yellow-400 text-2xl mt-8">
               SIGNING IN {loadingChars[loadingChar]}
             </div>
           )}
@@ -301,10 +305,10 @@ export default function App() {
         
         <DottedLine />
         <div className="flex gap-4 mt-2">
-          <button className="border-2 border-green-500 bg-green-900/30 text-green-500 px-6 py-2 text-lg hover:bg-green-800/50 transition-colors">
+          <button className="border-2 border-custom-green-yellow-400 bg-custom-green-yellow-900/30 text-custom-green-yellow-400 px-6 py-2 text-lg hover:bg-custom-green-yellow-800/50 transition-colors">
             <span className="mr-2">▶</span> Skip
           </button>
-          <button className="border-2 border-green-500 bg-green-900/30 text-green-500 px-6 py-2 text-lg hover:bg-green-800/50 transition-colors">
+          <button className="border-2 border-custom-green-yellow-400 bg-custom-green-yellow-900/30 text-custom-green-yellow-400 px-6 py-2 text-lg hover:bg-custom-green-yellow-800/50 transition-colors">
             <span className="mr-2">Esc</span> Back
           </button>
         </div>
@@ -316,7 +320,7 @@ export default function App() {
     return (
       <div className={`min-h-screen bg-black flex flex-col justify-between p-8 font-mono ${animationClass}`} onAnimationEnd={handleAnimationEnd}>
         <div className="mb-2">
-          <div className="text-green-500 text-2xl mb-2">
+          <div className="text-custom-green-yellow-400 text-2xl mb-2">
             {loadingText} {loadingChars[loadingChar]}
           </div>
           <DottedLine />
@@ -325,11 +329,11 @@ export default function App() {
             {driverList.map((driver, index) => (
               <div
                 key={index}
-                className={`text-green-500 text-2xl py-2 ${allNamesLoaded ? 'animate-slideDown' : ''} ${
+                className={`text-custom-green-yellow-400 text-2xl py-2 ${allNamesLoaded ? 'animate-slideDown' : ''} ${
                   index === selectedIndex 
-                    ? 'bg-green-900/70 pl-4 scale-105' 
+                    ? 'bg-custom-green-yellow-900/70 pl-4 scale-105' 
                     : index === highlightedIndex 
-                      ? 'bg-green-700/50 pl-3' 
+                      ? 'bg-custom-green-yellow-700/50 pl-3' 
                       : 'pl-2'
                 }`}
                 style={{ animationDelay: `${index * 1}s` }}
@@ -340,7 +344,7 @@ export default function App() {
           </div>
           
           {loadingText.includes('RETRIEVING ALIAS') && (
-            <div className="text-green-500 text-2xl mt-8 animate-pulse">
+            <div className="text-custom-green-yellow-400 text-2xl mt-8 animate-pulse">
               {loadingText}...
             </div>
           )}
@@ -348,10 +352,10 @@ export default function App() {
         
         <DottedLine />
         <div className="flex gap-4 mt-2">
-          <button className="border-2 border-green-500 bg-green-900/30 text-green-500 px-6 py-2 text-lg hover:bg-green-800/50 transition-colors">
+          <button className="border-2 border-custom-green-yellow-400 bg-custom-green-yellow-900/30 text-custom-green-yellow-400 px-6 py-2 text-lg hover:bg-custom-green-yellow-800/50 transition-colors">
             <span className="mr-2">▶</span> Skip
           </button>
-          <button className="border-2 border-green-500 bg-green-900/30 text-green-500 px-6 py-2 text-lg hover:bg-green-800/50 transition-colors">
+          <button className="border-2 border-custom-green-yellow-400 bg-custom-green-yellow-900/30 text-custom-green-yellow-400 px-6 py-2 text-lg hover:bg-custom-green-yellow-800/50 transition-colors">
             <span className="mr-2">Esc</span> Back
           </button>
         </div>
@@ -364,12 +368,12 @@ export default function App() {
       <div className={`min-h-screen bg-black flex flex-col p-8 font-mono ${animationClass}`} onAnimationEnd={handleAnimationEnd}>
         <div className="flex-grow mb-2">
           {/* Header */}
-          <div className="bg-gradient-to-r from-yellow-300 via-yellow-200 to-green-400 text-black text-3xl font-bold px-4 py-3 mb-4 shadow-lg">
+          <div className="bg-gradient-to-r from-custom-green-yellow-400 via-custom-green-yellow-200 to-custom-green-yellow-400 text-black text-3xl font-bold px-4 py-3 mb-4 shadow-lg">
             RAP SHEET
           </div>
 
           {/* Stats Grid */}
-          <div className="bg-gradient-to-b from-green-800 via-green-900 to-green-950 p-6 mb-4 shadow-xl border-2 border-green-700">
+          <div className="bg-gradient-to-b from-custom-green-yellow-800 via-custom-green-yellow-900 to-custom-green-yellow-950 p-6 mb-4 shadow-xl border-2 border-custom-green-yellow-700">
             <div className="grid grid-cols-2 gap-x-12 gap-y-3 text-xl">
               <div className="text-white font-bold">
                 NAME: <span className="text-white">{selectedDriver.name}</span>
@@ -377,23 +381,23 @@ export default function App() {
               <div className="text-white font-bold">
                 BOUNTY: <span className="text-white">{selectedDriver.bounty.toLocaleString()}</span>
               </div>
-              <div className="text-green-300">
-                COST TO STATE: <span className="text-green-300">{selectedDriver.costToState.toLocaleString()}</span>
+              <div className="text-custom-green-yellow-200">
+                COST TO STATE: <span className="text-custom-green-yellow-200">{selectedDriver.costToState.toLocaleString()}</span>
               </div>
-              <div className="text-green-300">
-                FINES DUE: <span className="text-green-300">{selectedDriver.finesDue.toLocaleString()}</span>
+              <div className="text-custom-green-yellow-200">
+                FINES DUE: <span className="text-custom-green-yellow-200">{selectedDriver.finesDue.toLocaleString()}</span>
               </div>
-              <div className="text-green-300">
-                CARS IMPOUNDED: <span className="text-green-300">{selectedDriver.carsImpounded}</span>
+              <div className="text-custom-green-yellow-200">
+                CARS IMPOUNDED: <span className="text-custom-green-yellow-200">{selectedDriver.carsImpounded}</span>
               </div>
-              <div className="text-green-300">
-                PURSUITS EVADED: <span className="text-green-300">{selectedDriver.pursuitEvaded.toLocaleString()}</span>
+              <div className="text-custom-green-yellow-200">
+                PURSUITS EVADED: <span className="text-custom-green-yellow-200">{selectedDriver.pursuitEvaded.toLocaleString()}</span>
               </div>
-              <div className="text-green-300">
-                CARS MONITORED: <span className="text-green-300">{selectedDriver.carsMonitored}</span>
+              <div className="text-custom-green-yellow-200">
+                CARS MONITORED: <span className="text-custom-green-yellow-200">{selectedDriver.carsMonitored}</span>
               </div>
-              <div className="text-green-300">
-                BUSTED: <span className="text-green-300">{selectedDriver.busted}</span>
+              <div className="text-custom-green-yellow-200">
+                BUSTED: <span className="text-custom-green-yellow-200">{selectedDriver.busted}</span>
               </div>
             </div>
           </div>
@@ -401,142 +405,234 @@ export default function App() {
           <DottedLine />
 
           {/* Menu */}
-          <div className="text-green-500 text-2xl mb-4 font-bold">MAIN MENU:</div>
+          <div className="text-custom-green-yellow-400 text-2xl mb-4 font-bold">MAIN MENU:</div>
 
           <div className="space-y-2">
             <div
-              onClick={() => setActiveMenu('summary')}
-              className={`text-2xl px-4 py-3 cursor-pointer transition-all duration-200 ${ activeMenu === 'summary' 
-                ? 'bg-green-900/70 text-green-300 border-l-4 border-green-400 transform scale-105' 
-                : 'text-green-500 hover:bg-green-900/30 hover:pl-6'
+              onClick={() => {
+                setPendingMenuSelection('summary');
+                setActiveMenu('summary'); // Set active menu for visual feedback
+              }}
+              className={`text-2xl px-4 py-3 cursor-pointer transition-all duration-200 ${ pendingMenuSelection === 'summary' 
+                ? 'bg-custom-green-yellow-900/70 text-custom-green-yellow-200 border-l-4 border-custom-green-yellow-400 transform scale-105' 
+                : 'text-custom-green-yellow-400 hover:bg-custom-green-yellow-900/30 hover:pl-6'
               }`}
             >
               ■ SUMMARY
             </div>
             <div
-              onClick={() => setActiveMenu('vehicle')}
-              className={`text-2xl px-4 py-3 cursor-pointer transition-all duration-200 ${ activeMenu === 'vehicle' 
-                ? 'bg-green-900/70 text-green-300 border-l-4 border-green-400 transform scale-105' 
-                : 'text-green-500 hover:bg-green-900/30 hover:pl-6'
+              onClick={() => {
+                setPendingMenuSelection('vehicle');
+                setActiveMenu('vehicle');
+              }}
+              className={`text-2xl px-4 py-3 cursor-pointer transition-all duration-200 ${ pendingMenuSelection === 'vehicle' 
+                ? 'bg-custom-green-yellow-900/70 text-custom-green-yellow-200 border-l-4 border-custom-green-yellow-400 transform scale-105' 
+                : 'text-custom-green-yellow-400 hover:bg-custom-green-yellow-900/30 hover:pl-6'
               }`}
             >
               ■ VEHICLE DATABASE
             </div>
             <div
-              onClick={() => setActiveMenu('infractions')}
-              className={`text-2xl px-4 py-3 cursor-pointer transition-all duration-200 ${ activeMenu === 'infractions' 
-                ? 'bg-green-900/70 text-green-300 border-l-4 border-green-400 transform scale-105' 
-                : 'text-green-500 hover:bg-green-900/30 hover:pl-6'
+              onClick={() => {
+                setPendingMenuSelection('infractions');
+                setActiveMenu('infractions');
+              }}
+              className={`text-2xl px-4 py-3 cursor-pointer transition-all duration-200 ${ pendingMenuSelection === 'infractions' 
+                ? 'bg-custom-green-yellow-900/70 text-custom-green-yellow-200 border-l-4 border-custom-green-yellow-400 transform scale-105' 
+                : 'text-custom-green-yellow-400 hover:bg-custom-green-yellow-900/30 hover:pl-6'
               }`}
             >
               ■ INFRACTIONS
             </div>
 
-            {/* Infractions Detail */}
-            {activeMenu === 'infractions' && (
-              <div className="bg-gradient-to-b from-green-900/90 to-black p-6 ml-8 border-l-2 border-green-500 shadow-lg animate-slideIn">
-                <div className="grid grid-cols-2 gap-4 text-green-300 text-lg">
-                  <div className="border-b border-green-800 pb-2">
-                    RECKLESS DRIVING: <span className="text-green-400 font-bold">{selectedDriver.infractions.recklessDriving}</span>
-                  </div>
-                  <div className="border-b border-green-800 pb-2">
-                    EXCESSIVE SPEED: <span className="text-green-400 font-bold">{selectedDriver.infractions.excessiveSpeed}</span>
-                  </div>
-                  <div className="border-b border-green-800 pb-2">
-                    RESISTING ARREST: <span className="text-green-400 font-bold">{selectedDriver.infractions.resistingArrest}</span>
-                  </div>
-                  <div className="border-b border-green-800 pb-2">
-                    DESTRUCTION OF PROPERTY: <span className="text-green-400 font-bold">{selectedDriver.infractions.destructionOfProperty}</span>
-                  </div>
-                  <div className="border-b border-green-800 pb-2">
-                    HIT AND RUN: <span className="text-green-400 font-bold">{selectedDriver.infractions.hitAndRun}</span>
-                  </div>
-                  <div className="border-b border-green-800 pb-2">
-                    RAMMING POLICE VEHICLE: <span className="text-green-400 font-bold">{selectedDriver.infractions.rammingPolice}</span>
-                  </div>
-                </div>
-                <div className="border-t-2 border-green-600 mt-6 pt-4">
-                  <div className="text-2xl text-green-400 font-bold">
-                    TOTAL: {Object.values(selectedDriver.infractions).reduce((a, b) => a + b, 0)}
-                  </div>
-                </div>
-              </div>
-            )}
-
             <div
-              onClick={() => setActiveMenu('cost')}
-              className={`text-2xl px-4 py-3 cursor-pointer transition-all duration-200 ${ activeMenu === 'cost' 
-                ? 'bg-green-900/70 text-green-300 border-l-4 border-green-400 transform scale-105' 
-                : 'text-green-500 hover:bg-green-900/30 hover:pl-6'
+              onClick={() => {
+                setPendingMenuSelection('cost');
+                setActiveMenu('cost');
+              }}
+              className={`text-2xl px-4 py-3 cursor-pointer transition-all duration-200 ${ pendingMenuSelection === 'cost' 
+                ? 'bg-custom-green-yellow-900/70 text-custom-green-yellow-200 border-l-4 border-custom-green-yellow-400 transform scale-105' 
+                : 'text-custom-green-yellow-400 hover:bg-custom-green-yellow-900/30 hover:pl-6'
               }`}
             >
               ■ COST TO STATE
             </div>
 
-            {activeMenu === 'cost' && (
-              <div className="bg-gradient-to-b from-green-900/90 to-black p-6 ml-8 border-l-2 border-green-500 shadow-lg animate-slideIn">
-                <div className="text-green-300 text-xl">
-                  TOTAL COST TO STATE: <span className="text-green-400 font-bold text-2xl">${selectedDriver.costToState.toLocaleString()}</span>
-                </div>
-              </div>
-            )}
-
             <div
-              onClick={() => setActiveMenu('pursuits')}
-              className={`text-2xl px-4 py-3 cursor-pointer transition-all duration-200 ${ activeMenu === 'pursuits' 
-                ? 'bg-green-900/70 text-green-300 border-l-4 border-green-400 transform scale-105' 
-                : 'text-green-500 hover:bg-green-900/30 hover:pl-6'
+              onClick={() => {
+                setPendingMenuSelection('pursuits');
+                setActiveMenu('pursuits');
+              }}
+              className={`text-2xl px-4 py-3 cursor-pointer transition-all duration-200 ${ pendingMenuSelection === 'pursuits' 
+                ? 'bg-custom-green-yellow-900/70 text-custom-green-yellow-200 border-l-4 border-custom-green-yellow-400 transform scale-105' 
+                : 'text-custom-green-yellow-400 hover:bg-custom-green-yellow-900/30 hover:pl-6'
               }`}
             >
               ■ TOP 5 PURSUITS
             </div>
 
-            {activeMenu === 'pursuits' && (
-              <div className="bg-gradient-to-b from-green-900/90 to-black p-6 ml-8 border-l-2 border-green-500 shadow-lg animate-slideIn">
-                <div className="text-green-300 text-xl">
-                  TOP 5 PURSUIT RECORDS
-                </div>
-                <div className="text-green-500 mt-4">No pursuit data available</div>
-              </div>
-            )}
-
             <div
-              onClick={() => setActiveMenu('rankings')}
-              className={`text-2xl px-4 py-3 cursor-pointer transition-all duration-200 ${ activeMenu === 'rankings' 
-                ? 'bg-green-900/70 text-green-300 border-l-4 border-green-400 transform scale-105' 
-                : 'text-green-500 hover:bg-green-900/30 hover:pl-6'
+              onClick={() => {
+                setPendingMenuSelection('rankings');
+                setActiveMenu('rankings');
+              }}
+              className={`text-2xl px-4 py-3 cursor-pointer transition-all duration-200 ${ pendingMenuSelection === 'rankings' 
+                ? 'bg-custom-green-yellow-900/70 text-custom-green-yellow-200 border-l-4 border-custom-green-yellow-400 transform scale-105' 
+                : 'text-custom-green-yellow-400 hover:bg-custom-green-yellow-900/30 hover:pl-6'
               }`}
             >
               ■ RANKINGS
             </div>
-
-            {activeMenu === 'rankings' && (
-              <div className="bg-gradient-to-b from-green-900/90 to-black p-6 ml-8 border-l-2 border-green-500 shadow-lg animate-slideIn">
-                <div className="text-green-300 text-xl">
-                  BLACKLIST RANKINGS
-                </div>
-                <div className="text-green-500 mt-4">Rankings information</div>
-              </div>
-            )}
-
-            <div
-              onClick={() => setActiveMenu('vehicle')}
-              className={`text-2xl px-4 py-3 cursor-pointer transition-all duration-200 ${ activeMenu === 'vehicle' 
-                ? 'bg-green-900/70 text-green-300 border-l-4 border-green-400 transform scale-105' 
-                : 'text-green-500 hover:bg-green-900/30 hover:pl-6'
-              }`}
-            >
-              ■ VEHICLE DATABASE
-            </div>
-            {activeMenu === 'vehicle' && (
-              <div className="bg-gradient-to-b from-green-900/90 to-black p-6 ml-8 border-l-2 border-green-500 shadow-lg animate-slideIn">
-                <div className="text-green-300 text-xl">
-                  VEHICLE INFORMATION
-                </div>
-                <div className="text-green-500 mt-4">No vehicle data available</div>
-              </div>
-            )}
           </div>
+        </div>
+
+        <div className="mt-auto">
+          <DottedLine />
+          <div className="flex gap-4 mt-2">
+            <button 
+              onClick={() => {
+                if (pendingMenuSelection) {
+                  setPendingMenuSelection(null);
+                  setActiveMenu('summary'); // Reset active menu to default
+                } else {
+                  setAnimationClass('animate-fadeOut');
+                }
+              }}
+              className="border-2 border-custom-green-yellow-400 bg-custom-green-yellow-900/30 text-custom-green-yellow-400 px-6 py-2 text-lg hover:bg-custom-green-yellow-800/50 transition-colors"
+            >
+              <span className="mr-2">Esc</span> Back
+            </button>
+            <button 
+              onClick={() => {
+                if (pendingMenuSelection) {
+                  setActiveMenu(pendingMenuSelection);
+                  setPendingMenuSelection(null);
+                  setScreen('rapsheetDetail');
+                  setAnimationClass('animate-fadeIn');
+                } else {
+                  // Default action if no pending selection, e.g., go to a default detail or next screen
+                  // For now, let's assume it does nothing or goes to a default summary if no pending selection
+                  // Or, if the user wants to go back to searching, this button shouldn't be here.
+                  // Let's make it go to rapsheetDetail with current activeMenu if no pending.
+                  setScreen('rapsheetDetail');
+                  setAnimationClass('animate-fadeIn');
+                }
+              }}
+              className="border-2 border-custom-green-yellow-400 bg-custom-green-yellow-900/30 text-custom-green-yellow-400 px-6 py-2 text-lg hover:bg-custom-green-yellow-800/50 transition-colors"
+            >
+            <span className="mr-2">↵</span> Accept
+          </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (screen === 'rapsheetDetail' && selectedDriver) {
+    return (
+      <div className={`min-h-screen bg-black flex flex-col p-8 font-mono ${animationClass}`} onAnimationEnd={handleAnimationEnd}>
+        <div className="flex-grow mb-2">
+          {/* Header */}
+          <div className="bg-gradient-to-r from-custom-green-yellow-400 via-custom-green-yellow-200 to-custom-green-yellow-400 text-black text-3xl font-bold px-4 py-3 mb-4 shadow-lg">
+            {activeMenu.toUpperCase()}
+          </div>
+
+          {/* Detail Content based on activeMenu */}
+          {activeMenu === 'summary' && (
+            <div className="bg-gradient-to-b from-custom-green-yellow-800 via-custom-green-yellow-900 to-custom-green-yellow-950 p-6 mb-4 shadow-xl border-2 border-custom-green-yellow-700">
+              <div className="grid grid-cols-2 gap-x-12 gap-y-3 text-xl">
+                <div className="text-white font-bold">
+                  NAME: <span className="text-white">{selectedDriver.name}</span>
+                </div>
+                <div className="text-white font-bold">
+                  BOUNTY: <span className="text-white">{selectedDriver.bounty.toLocaleString()}</span>
+                </div>
+                <div className="text-custom-green-yellow-200">
+                  COST TO STATE: <span className="text-custom-green-yellow-200">{selectedDriver.costToState.toLocaleString()}</span>
+                </div>
+                <div className="text-custom-green-yellow-200">
+                  FINES DUE: <span className="text-custom-green-yellow-200">{selectedDriver.finesDue.toLocaleString()}</span>
+                </div>
+                <div className="text-custom-green-yellow-200">
+                  CARS IMPOUNDED: <span className="text-custom-green-yellow-200">{selectedDriver.carsImpounded}</span>
+                </div>
+                <div className="text-custom-green-yellow-200">
+                  PURSUITS EVADED: <span className="text-custom-green-yellow-200">{selectedDriver.pursuitEvaded.toLocaleString()}</span>
+                </div>
+                <div className="text-custom-green-yellow-200">
+                  CARS MONITORED: <span className="text-custom-green-yellow-200">{selectedDriver.carsMonitored}</span>
+                </div>
+                <div className="text-custom-green-yellow-200">
+                  BUSTED: <span className="text-custom-green-yellow-200">{selectedDriver.busted}</span>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {activeMenu === 'infractions' && (
+            <div className="bg-gradient-to-b from-custom-green-yellow-900/90 to-black p-6 ml-8 border-l-2 border-custom-green-yellow-400 shadow-lg animate-slideIn">
+              <div className="grid grid-cols-2 gap-4 text-custom-green-yellow-200 text-lg">
+                <div className="border-b border-custom-green-yellow-800 pb-2">
+                  RECKLESS DRIVING: <span className="text-custom-green-yellow-400 font-bold">{selectedDriver.infractions.recklessDriving}</span>
+                </div>
+                <div className="border-b border-custom-green-yellow-800 pb-2">
+                  EXCESSIVE SPEED: <span className="text-custom-green-yellow-400 font-bold">{selectedDriver.infractions.excessiveSpeed}</span>
+                </div>
+                <div className="border-b border-custom-green-yellow-800 pb-2">
+                  RESISTING ARREST: <span className="text-custom-green-yellow-400 font-bold">{selectedDriver.infractions.resistingArrest}</span>
+                </div>
+                <div className="border-b border-custom-green-yellow-800 pb-2">
+                  DESTRUCTION OF PROPERTY: <span className="text-custom-green-yellow-400 font-bold">{selectedDriver.infractions.destructionOfProperty}</span>
+                </div>
+                <div className="border-b border-custom-green-yellow-800 pb-2">
+                  HIT AND RUN: <span className="text-custom-green-yellow-400 font-bold">{selectedDriver.infractions.hitAndRun}</span>
+                </div>
+                <div className="border-b border-custom-green-yellow-800 pb-2">
+                  RAMMING POLICE VEHICLE: <span className="text-custom-green-yellow-400 font-bold">{selectedDriver.infractions.rammingPolice}</span>
+                </div>
+              </div>
+              <div className="border-t-2 border-custom-green-yellow-600 mt-6 pt-4">
+                <div className="text-2xl text-custom-green-yellow-400 font-bold">
+                  TOTAL: {Object.values(selectedDriver.infractions).reduce((a, b) => a + b, 0)}
+                </div>
+              </div>
+            </div>
+          )}
+
+          {activeMenu === 'cost' && (
+            <div className="bg-gradient-to-b from-custom-green-yellow-900/90 to-black p-6 ml-8 border-l-2 border-custom-green-yellow-400 shadow-lg animate-slideIn">
+              <div className="text-custom-green-yellow-200 text-xl">
+                TOTAL COST TO STATE: <span className="text-custom-green-yellow-400 font-bold text-2xl">${selectedDriver.costToState.toLocaleString()}</span>
+              </div>
+            </div>
+          )}
+
+          {activeMenu === 'pursuits' && (
+            <div className="bg-gradient-to-b from-custom-green-yellow-900/90 to-black p-6 ml-8 border-l-2 border-custom-green-yellow-400 shadow-lg animate-slideIn">
+              <div className="text-custom-green-yellow-200 text-xl">
+                TOP 5 PURSUIT RECORDS
+              </div>
+              <div className="text-custom-green-yellow-400 mt-4">No pursuit data available</div>
+            </div>
+          )}
+
+          {activeMenu === 'rankings' && (
+            <div className="bg-gradient-to-b from-custom-green-yellow-900/90 to-black p-6 ml-8 border-l-2 border-custom-green-yellow-400 shadow-lg animate-slideIn">
+              <div className="text-custom-green-yellow-200 text-xl">
+                BLACKLIST RANKINGS
+              </div>
+              <div className="text-custom-green-yellow-400 mt-4">Rankings information</div>
+            </div>
+          )}
+
+          {activeMenu === 'vehicle' && (
+            <div className="bg-gradient-to-b from-custom-green-yellow-900/90 to-black p-6 ml-8 border-l-2 border-custom-green-yellow-400 shadow-lg animate-slideIn">
+              <div className="text-custom-green-yellow-200 text-xl">
+                VEHICLE INFORMATION
+              </div>
+              <div className="text-custom-green-yellow-400 mt-4">No vehicle data available</div>
+            </div>
+          )}
         </div>
 
         <div className="mt-auto">
@@ -546,13 +642,10 @@ export default function App() {
               onClick={() => {
                 setAnimationClass('animate-fadeOut');
               }}
-              className="border-2 border-green-500 bg-green-900/30 text-green-500 px-6 py-2 text-lg hover:bg-green-800/50 transition-colors"
+              className="border-2 border-custom-green-yellow-400 bg-custom-green-yellow-900/30 text-custom-green-yellow-400 px-6 py-2 text-lg hover:bg-custom-green-yellow-800/50 transition-colors"
             >
               <span className="mr-2">Esc</span> Back
             </button>
-            <button className="border-2 border-green-500 bg-green-900/30 text-green-500 px-6 py-2 text-lg hover:bg-green-800/50 transition-colors">
-            <span className="mr-2">↵</span> Accept
-          </button>
           </div>
         </div>
       </div>

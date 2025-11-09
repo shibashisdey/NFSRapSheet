@@ -7,10 +7,10 @@ function ShieldLogo() {
         {`
           :root{
             --stroke:#0b1220;
-            --top:#10B981;      /* green cube top face */
-            --left:#059669;     /* green cube left face */
-            --right:#047857;    /* green cube right face */
-            --glow:#34D399;     /* green accent sweep */
+            --top:#A0D240;      /* custom-green-yellow cube top face */
+            --left:#8CBF2C;     /* custom-green-yellow cube left face */
+            --right:#7AA824;    /* custom-green-yellow cube right face */
+            --glow:#B8E066;     /* custom-green-yellow accent sweep */
             --bg:#0a0f1a;
           }
         `}
