@@ -359,14 +359,6 @@ export default function App() {
           </div>
         </div>
         <DottedLine />
-        <div className="flex gap-4 mt-2">
-          <button className="border-2 border-custom-green-yellow-400 bg-custom-green-yellow-900/30 text-custom-green-yellow-400 px-6 py-2 text-lg hover:bg-custom-green-yellow-800/50 transition-colors">
-            <span className="mr-2">▶</span> Skip
-          </button>
-          <button className="border-2 border-custom-green-yellow-400 bg-custom-green-yellow-900/30 text-custom-green-yellow-400 px-6 py-2 text-lg hover:bg-custom-green-yellow-800/50 transition-colors">
-            <span className="mr-2">Esc</span> Back
-          </button>
-        </div>
       </div>
     );
   }
@@ -401,14 +393,7 @@ export default function App() {
                   </div>
                   
                   <DottedLine />
-                  <div className="flex gap-4 mt-2">
-                    <button className="border-2 border-custom-green-yellow-400 bg-custom-green-yellow-900/30 text-custom-green-yellow-400 px-6 py-2 text-lg hover:bg-custom-green-yellow-800/50 transition-colors">
-                      <span className="mr-2">▶</span> Skip
-                    </button>
-                    <button className="border-2 border-custom-green-yellow-400 bg-custom-green-yellow-900/30 text-custom-green-yellow-400 px-6 py-2 text-lg hover:bg-custom-green-yellow-800/50 transition-colors">
-                      <span className="mr-2">Esc</span> Back
-                    </button>
-                  </div>      </div>
+      </div>
     );
   }
 
@@ -447,14 +432,6 @@ export default function App() {
         </div>
         
         <DottedLine />
-        <div className="flex gap-4 mt-2">
-          <button className="border-2 border-custom-green-yellow-400 bg-custom-green-yellow-900/30 text-custom-green-yellow-400 px-6 py-2 text-lg hover:bg-custom-green-yellow-800/50 transition-colors">
-            <span className="mr-2">▶</span> Skip
-          </button>
-          <button className="border-2 border-custom-green-yellow-400 bg-custom-green-yellow-900/30 text-custom-green-yellow-400 px-6 py-2 text-lg hover:bg-custom-green-yellow-800/50 transition-colors">
-            <span className="mr-2">Esc</span> Back
-          </button>
-        </div>
       </div>
     );
   }
